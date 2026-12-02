@@ -21,7 +21,7 @@ const QUESTION = {
   ms: { about: "Ceritakan tentang ", generic: "Saya ingin tahu lebih lanjut tentang program pulangan sewa terjamin (GRR)." },
 };
 const CACHE_S = 21600;
-const CACHE_VERSION = "v3"; // change when chat-facts.js changes, so old answers are not reused
+const CACHE_VERSION = "v4"; // change when chat-facts.js changes, so old answers are not reused
 
 const MODEL = "claude-opus-5-5";
 const LANGS = ["en", "zh", "zh-tw", "ms"];

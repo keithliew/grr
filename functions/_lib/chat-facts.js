@@ -49,7 +49,7 @@ Royal Lexis, Jalan Sultan Ismail, Kuala Lumpur
 
 Residensi Platinum, Jalan Ipoh, Kuala Lumpur
 - A 13-storey building of 175 furnished studios, about 200 m from Jalan Tun Razak. Developer: Sedang Cemerlang Sdn Bhd. An operator manages the units.
-- Studio 493 sq ft, fully furnished, 11 ft ceilings. Leasehold, 99 years, ending 2118.
+- Studio 493 sq ft, fully furnished, 11 ft ceilings (ceiling height inside the studio: in Chinese 天花板高11英尺 / 天花板高11英尺, never 楼高 or 樓高, which means building height). Leasehold, 99 years, ending 2118.
 - Price RM470,000. Handover December 2028 (expected). Booking fee RM1,000.
 - The developer confirms a guaranteed rent; how long it lasts, and whether it is before or after costs, is in the written terms shared at a showroom appointment. Read them before paying.
 
