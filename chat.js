@@ -256,6 +256,8 @@
         if (!ok) { b.disabled = false; err.textContent = T.sendFail; return; }
         state.lead = true; save();
         push("chat_lead", { chat_ref: cfg.ref, chat_lang: lang, chat_property: state.property });
+        // A chat booking is a lead: counted in the existing grr_lead key event, form_name chat
+        push("grr_lead", { form_name: "chat", property: state.property });
         focusForm = true; render();
       });
     });
