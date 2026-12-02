@@ -18,12 +18,13 @@ const QUESTION = {
   en: { about: "Tell me about ", generic: "I want to know more about guaranteed rental return (GRR) programmes." },
   zh: { about: "请介绍一下", generic: "我想进一步了解保证租金回报（GRR）计划。" },
   "zh-tw": { about: "請介紹一下", generic: "我想進一步了解保證租金回報（GRR）計劃。" },
+  ms: { about: "Ceritakan tentang ", generic: "Saya ingin tahu lebih lanjut tentang program pulangan sewa terjamin (GRR)." },
 };
 const CACHE_S = 21600;
-const CACHE_VERSION = "v2"; // change when chat-facts.js changes, so old answers are not reused
+const CACHE_VERSION = "v3"; // change when chat-facts.js changes, so old answers are not reused
 
 const MODEL = "claude-opus-5-5";
-const LANGS = ["en", "zh", "zh-tw"];
+const LANGS = ["en", "zh", "zh-tw", "ms"];
 const HOSTS = /^(grrmalaysia\.com|(?:[a-z0-9-]+\.)?grr-8dz\.pages\.dev|localhost|127\.0\.0\.1)$/;
 
 const SCHEMA = {

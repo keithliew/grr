@@ -7,19 +7,19 @@
   "use strict";
   if (window.GRRChat) return;
   var htmlLang = (document.documentElement.lang || "en").toLowerCase();
-  var lang = htmlLang === "zh-tw" ? "zh-tw" : htmlLang.indexOf("zh") === 0 ? "zh" : "en";
-  var PAGE_CODES = { "": "HOME", "royal-lexis": "RL", "residensi-platinum": "RP", "guaranteed-rental-return": "GUIDE", properties: "PROPS", contact: "CON", about: "ABT", opportunities: "OPP" };
-  var slug = location.pathname.replace(/\.html$/, "").split("/").filter(Boolean).filter(function (p) { return p !== "zh" && p !== "zh-tw"; })[0] || "";
+  var lang = htmlLang === "zh-tw" ? "zh-tw" : htmlLang.indexOf("zh") === 0 ? "zh" : htmlLang.indexOf("ms") === 0 ? "ms" : "en";
+  var PAGE_CODES = { "": "HOME", "royal-lexis": "RL", "residensi-platinum": "RP", "guaranteed-rental-return": "GUIDE", properties: "PROPS", contact: "CON", about: "ABT", opportunities: "OPP", "when-guaranteed-rent-ends": "POST1" };
+  var slug = location.pathname.replace(/\.html$/, "").split("/").filter(Boolean).filter(function (p) { return p !== "zh" && p !== "zh-tw" && p !== "ms"; })[0] || "";
   var dl = (window.dataLayer = window.dataLayer || []);
   var cfg = {
-    ref: "GRR-" + (PAGE_CODES[slug] || "OTH") + "-" + (lang === "en" ? "EN" : lang === "zh" ? "ZH" : "TW"),
+    ref: "GRR-" + (PAGE_CODES[slug] || "OTH") + "-" + ({ en: "EN", zh: "ZH", "zh-tw": "TW", ms: "MS" }[lang]),
     waNumber: "60122970362",
     waText: "Hi GRR Malaysia, I'd like to ask about your properties.",
     push: function (event, extra) { var p = { event: event }; for (var k in extra) p[k] = extra[k]; dl.push(p); },
   };
   var push = cfg.push;
   var FORM_KEY = "b3c8d2b7-e445-4355-acc5-186e6f77cc3e"; // public Web3Forms key, same as the briefing form
-  var PRIVACY = "/contact";
+  var PRIVACY = lang === "en" ? "/contact" : "/" + lang + "/contact";
   var STORE = "grr_chat_v1";
   var MAX_USER = 12;
 
@@ -41,6 +41,23 @@
       waNow: "Message us on WhatsApp", badPhone: "Please enter a WhatsApp number we can reach.", badName: "Please enter your name.",
       sendFail: "Sorry, that didn't send. Please try again, or WhatsApp us.", typing: "Typing…", limit: "Thanks for chatting! For anything else, leave your number or WhatsApp our team.",
       note: "General information only, not financial advice.",
+    },
+    ms: {
+      title: "GRR Malaysia", sub: "Pembantu automatik · pasukan kami akan menghubungi",
+      hello: "Hai! Saya pembantu automatik GRR Malaysia. Apa yang ingin anda ketahui?",
+      chips: ["Lihat hartanah kami", "Ketahui tentang program GRR"],
+      generic: "Saya ingin tahu lebih lanjut tentang program pulangan sewa terjamin (GRR).",
+      listIntro: "Kami menyenaraikan tiga hartanah. Yang mana ingin anda ketahui?",
+      about: "Ceritakan tentang ",
+      placeholder: "Taip soalan anda…", send: "Hantar", close: "Tutup sembang", open: "Tempah Taklimat Percuma",
+      formTitle: "Tempah taklimat percuma", date: "Tarikh pilihan", time: "Masa pilihan", loc: "Di mana anda ingin berjumpa?", choose: "Pilih…", slots: ["Pagi (10 pagi – 12 tengah hari)", "Petang (12 tengah hari – 3 petang)"], locs: ["Kuala Lumpur", "Port Dickson (Lexis Hibiscus 2)", "Panggilan video"], badDate: "Sila pilih tarikh.", badTime: "Sila pilih masa.", badLoc: "Sila pilih tempat berjumpa.", confirm: "Kami akan mengesahkan masa dan tempat melalui WhatsApp dalam 1 hari bekerja.",
+      name: "Nama anda", phone: "Nombor WhatsApp", phoneHint: "+60 12 345 6789",
+      consent: "Dengan menghantar, anda bersetuju GRR Malaysia boleh menghubungi anda melalui WhatsApp tentang hartanah ini dan berkongsi butiran anda dengan pemaju dan agensi berlesen bagi hartanah yang anda pilih. Sembang ini dihantar bersama butiran anda. Lihat", privacy: "notis privasi",
+      submit: "Hantar butiran saya", leave: "Tinggalkan nombor saya", wa: "Hubungi melalui WhatsApp",
+      thanks: "Terima kasih! Pasukan kami akan membalas melalui WhatsApp dalam 1 hari bekerja (10 pagi hingga 3 petang setiap hari). Mahu mula sekarang?",
+      waNow: "Hantar mesej WhatsApp", badPhone: "Sila masukkan nombor WhatsApp yang boleh dihubungi.", badName: "Sila masukkan nama anda.",
+      sendFail: "Maaf, tidak berjaya dihantar. Sila cuba lagi, atau WhatsApp kami.", typing: "Sedang menaip…", limit: "Terima kasih kerana bersembang! Untuk soalan lain, tinggalkan nombor anda atau WhatsApp pasukan kami.",
+      note: "Maklumat am sahaja, bukan nasihat kewangan.",
     },
     zh: {
       title: "GRR Malaysia", sub: "自动助手 · 团队随后跟进",
